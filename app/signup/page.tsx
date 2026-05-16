@@ -33,6 +33,7 @@ export default function SignupPage() {
 };
 
  return (
+
   <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 relative overflow-hidden">
     {/* Decorative floating elements */}
     <div className="absolute top-32 right-20 w-72 h-72 bg-gradient-to-r from-blue-400/20 to-indigo-500/20 rounded-full blur-3xl opacity-70 animate-pulse" />
@@ -213,6 +214,8 @@ export default function SignupPage() {
       </main>
     </div>
   </div>
+
+
 );
    
-}
+}  
