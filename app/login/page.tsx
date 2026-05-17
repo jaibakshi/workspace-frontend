@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
-// import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 export default function Login(){
      const[email, setEmail] = useState('');
      const[password, setPassword] = useState('');
+
+     const router = useRouter();
 
      const handleLogin = async (e: any) =>{
         e.preventDefault();
@@ -24,7 +26,8 @@ export default function Login(){
         });
          const data = await responce.json();
 
-         console.log(data);
+         localStorage.setItem('token', data.token);
+         router.push('/dashboard');
 
      }
      return(
