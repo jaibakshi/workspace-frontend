@@ -1,4 +1,26 @@
+'use client';
+import { useEffect, useState } from 'react';
 export default function dashboard(){
+  const [user, setUser ] = useState<any>(null);
+  useEffect(() => {
+    const fetchUser = async () => {
+      const token = localStorage.getItem('token');
+
+      const response = await fetch(
+        'http://localhost:3001/auth/me',
+
+        {
+          headers:{
+            Authorization:`Bearer ${token}`,
+          },
+        }
+      );
+      const data = await response.json();
+      console.log(data);
+      setUser(data);
+    };
+    fetchUser();
+  },[]);
     return(
         <section className="flex h-screen w-full overflow-hidden bg-[#0A0A0F] text-white font-sans">
 
@@ -17,7 +39,7 @@ export default function dashboard(){
     {/* Workspace switcher */}
     <button className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors mb-2 group">
       <div className="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-orange-500 text-[9px] font-bold flex items-center justify-center text-white">JB</div>
-      <span className="text-[13px] text-white/70 group-hover:text-white/90 transition-colors truncate">Jai's Workspace</span>
+      <span className="text-[13px] text-white/70 group-hover:text-white/90 transition-colors truncate">{user?.fullname}</span>
       <svg className="ml-auto w-3 h-3 text-white/30" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
     </button>
 
